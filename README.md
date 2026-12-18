@@ -1,104 +1,118 @@
-# Sachin Kumar — Personal Portfolio
+# SK Portfolio
 
-> **Live:** [heysachin.me](https://heysachin.me)  
-> **Email:** isachinkr02@gmail.com  
-> **LinkedIn:** [isachin-kumar](https://www.linkedin.com/in/isachin-kumar)  
-> **GitHub:** [@mrtopr](https://github.com/mrtopr)
+> Personal portfolio at heysachin.me with scroll-driven architecture deep-dives.
 
----
+Personal portfolio live at https://heysachin.me (Next.js 14 App Router, TypeScript, Tailwind CSS, deployed on Vercel). It presents Sachin's work with scroll-driven architecture deep-dives for two flagship projects — **SentinelLink** (real-time emergency coordination platform) and **EduArchive** — alongside hero, projects, skills, story and contact sections. Content is driven by `content/profile.json`.
 
-## About
+## Features
 
-My personal portfolio — built to show what I actually build, how I think about engineering problems, and the measurable outcomes behind each project.
-
-Built with **Next.js 14 App Router**, **TypeScript**, **Tailwind CSS**, and deployed on **Vercel**. Features scroll-driven architecture deep-dives for my two flagship projects: **SentinelLink** and **EduArchive**.
-
----
-
-## Featured Projects
-
-### SentinelLink — Real-time Emergency Coordination Platform
-- 500+ concurrent WebSocket connections tested
-- < 45ms broadcast latency via room-isolated Socket.IO fanout
-- Geospatial duplicate merging (200m / 10-min threshold)
-- PERN stack · JWT RBAC · Leaflet heatmaps · Cloudinary media
-- 🔗 [Live](https://sentinellink.vercel.app) · [GitHub](https://github.com/mrtopr/SentinelLink)
-
-### EduArchive — Academic Resource Platform (IIIT Bhubaneswar)
-- ~60% faster resource discovery vs. informal WhatsApp/Drive sharing
-- < 15ms indexed lookups across 4 branches / 8 semesters
-- Cloudinary streaming pipeline with in-browser PDF preview (1GB+)
-- Node.js · Express · PostgreSQL · JWT · Cloudinary
-- 🔗 [Live](https://eduarchive.vercel.app) · [GitHub](https://github.com/mrtopr/EduArchive)
-
----
+- Scroll-driven story components (`components/story/`) for SentinelLink and EduArchive
+- Project showcase with live/GitHub links and measurable outcomes
+- Skills, experience and philosophy sections
+- Theme toggle via next-themes and motion-powered animations (Framer Motion)
+- Profile data in `content/profile.json`; assets in `public/`
+- Responsive Tailwind layout; TypeScript with `typecheck` script
+- Agent docs at root (`AGENTS.md`, `GEMINI.md`) and `docs/` folder
 
 ## Tech Stack
 
-| Layer | Technologies |
-|-------|-------------|
-| **Languages** | C++, JavaScript (ES6+), TypeScript, SQL, Java |
-| **Frontend** | React, Next.js, Tailwind CSS, HTML5, CSS3 |
-| **Backend** | Node.js, Express, REST APIs, Socket.IO, Prisma |
-| **Databases** | PostgreSQL, MongoDB, MySQL |
-| **Cloud / Tools** | Vercel, Cloudinary, Docker, Git, GitHub, Postman |
-| **Core CS** | DSA (300+ LC), OOP, DBMS, OS, Computer Networks |
-
----
-
-## Running Locally
-
-```bash
-git clone https://github.com/mrtopr/SK_portfolio.git
-cd SK_portfolio
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
----
-
-## Deployment
-
-Deployed on **Vercel** via GitHub integration. Every push to `main` triggers an automatic production deploy.
-
-```bash
-npm run build   # validate production build locally
-```
-
----
+- Next.js 14 (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+- motion (Framer Motion)
+- next-themes
+- lucide-react
+- tailwind-merge
+- clsx
 
 ## Project Structure
 
+```text
+.agents/
+  rules/
+  skills/
+  workflows/
+app/
+  error.tsx
+  globals.css
+  layout.tsx
+  not-found.tsx
+  opengraph-image.tsx
+  page.tsx
+  robots.ts
+  sitemap.ts
+components/
+  story/
+  beyond-code-section.tsx
+  contact-section.tsx
+  experience-skills-section.tsx
+  footer.tsx
+  header.tsx
+  hero.tsx
+  projects-section.tsx
+  skills-section.tsx
+  theme-provider.tsx
+  theme-toggle.tsx
+  track-record-section.tsx
+content/
+  profile.json
+docs/
+  previews/
+  DESIGN_BRIEF.md
+  PLAN.md
+lib/
+  content.ts
+  utils.ts
+public/
+  media/
+  resume.pdf
+.gitignore
+AGENTS.md
+GEMINI.md
+README.md
+README.old.md
+next-env.d.ts
+next.config.mjs
+package.json
+postcss.config.mjs
+tailwind.config.ts
+... +1 more files
 ```
-SK_portfolio/
-├── app/                # Next.js App Router (pages, layout, metadata, sitemap, robots)
-├── components/         # Section components (Hero, Projects, Story, Skills, etc.)
-│   └── story/          # Scroll-driven architecture stories (SentinelLink, EduArchive)
-├── content/            # profile.json — single source of truth for all data
-├── lib/                # Data access helpers
-└── public/             # Static assets (resume.pdf, og-image, etc.)
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ and npm
+
+### Installation
+
+```bash
+npm install
 ```
 
----
+### Run
 
-## SEO
+```bash
+npm run dev        # Next.js dev server (http://localhost:3000)
+npm run build      # production build
+npm start          # start production server
+npm run typecheck
+npm run lint
+```
 
-- Structured data (`schema.org/Person`) injected in `<head>`
-- Dynamic Open Graph & Twitter card metadata via `generateMetadata()`
-- `sitemap.xml` and `robots.txt` auto-generated by Next.js
-- Google Search Console verified at `heysachin.me`
-- Canonical URL set to `https://heysachin.me`
+## Usage
 
----
+- Update `content/profile.json` and `public/` assets to change content.
+- Story sections live in `components/story/`; pages in `app/`.
 
-## About Me
+## Notes
 
-B.Tech Computer Engineering student at **IIIT Bhubaneswar** (2024–2028).  
-Placement Coordinator & Technical Content Lead at the IIIT Bhubaneswar Placement Cell.  
-Available for **SDE Internships — Summer 2026 / 2027**.
+- Original README (project structure, featured projects and feature list) is preserved as `README.old.md`.
 
----
+## Links
 
-*Portfolio designed & built by Sachin Kumar. All project metrics are verified benchmarks.*
+- **Repository:** [https://github.com/mrtopr/SK_portfolio](https://github.com/mrtopr/SK_portfolio.git)
+- **Category:** Portfolios
+- Live site: https://heysachin.me
